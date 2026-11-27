@@ -13,7 +13,7 @@ html,body{
     width: auto;
     margin: 0;
     padding: 15px 0 0 0;
-    background: #b4003f;
+    background: #ccccccd0;
     position: relative;
     text-align: center;
 }
@@ -24,7 +24,7 @@ html,body{
 }
 
 #header_font{
-    color: #fff;
+    color: #337;
     font-size: 30px;
     vertical-align: middle;
 }
@@ -50,7 +50,7 @@ html,body{
 
 .homeIcon{
     font-size: 20px;
-    color: #fff;
+    color: #337;
 }
 
 #toHomeButton{
@@ -110,7 +110,7 @@ html,body{
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: 0.2s;
 }
 
 #startButtons{
@@ -268,22 +268,28 @@ html,body{
 
     border-radius: 12px;
     border: none;
-    color: #fff;
+    color: #337;
+
+    /* background-color: #26C43F; */
+    background-color: #ccccccd0;
 }
 
 .SelectButton:hover{
     cursor: pointer;
+    background-color: #ccccccd0;
 }
 
 .ButtonImg{
     width: 70px;
 }
 
-#button1{
+
+
+/* #button1{
     background: #26C43F;
 }
 #button1:active{
-    background: #15A02C;
+    background: #26C43F;
 }
 
 #button2{
@@ -305,7 +311,7 @@ html,body{
 }
 #button4:active{
     background: #14B5E1;
-}
+} */
 
 #detailDialog,#tableDialog{
     width: 500px;
@@ -343,6 +349,23 @@ html,body{
     color: #337;
     font-size: 20px;
 }
+
+.NotAnnounce{
+    color: #337;
+    font-size: 20px;
+}
+
+.Table{
+    width: 500px;
+    height: 350px;
+    border-radius: 10px;
+    border: none;
+    margin: auto;
+    display: none;
+    flex-direction: column;
+}
+
+
 
 
 

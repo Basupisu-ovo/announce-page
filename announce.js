@@ -1,3 +1,5 @@
+
+
 // ページを取得する
 const startScreen = document.getElementById("start")
 const header = document.getElementById("header")
@@ -68,11 +70,60 @@ StartButton.addEventListener("click", () => {
 })
 
 
-const otherAnnBut = document.getElementById("otherAnnBut")
-const otherPlanBut = document.getElementById("otherPlanBut")
+const addedAnnTable = document.getElementById("announceBody")
+const addedScheTable = document.getElementById("scheduleBody")
+
+const otherAnnBut = document.createElement("div")
+const otherPlanBut = document.createElement("div")
+
+function CreateAnnOtherButton() {
+    const addButtonSell = document.createElement("tr")
+    const addButtonTd = document.createElement("td")
+
+    addButtonSell.setAttribute("class", "announceTR")
+
+    addButtonTd.setAttribute("colspan", "3")
+    addButtonTd.setAttribute("class", "continueButton")
+    addButtonTd.setAttribute("id", "AnnContinueButton")
+
+    otherAnnBut.setAttribute("id", "otherAnnBut")
+
+    otherAnnBut.textContent = "▼その他のお知らせを見る"
+
+    addButtonTd.appendChild(otherAnnBut)
+    addButtonSell.appendChild(addButtonTd)
+
+    otherAnnBut.addEventListener("click", DisplayAnnTableDialog)
+
+    addedAnnTable.appendChild(addButtonSell)
+}
+
+function CreateScheOtherButton() {
+    const addButtonSell = document.createElement("tr")
+    const addButtonTd = document.createElement("td")
+
+    addButtonSell.setAttribute("class", "scheduleTR")
+
+    addButtonTd.setAttribute("colspan", "3")
+    addButtonTd.setAttribute("class", "continueButton")
+    addButtonTd.setAttribute("id", "schContinueButton")
+
+    otherPlanBut.setAttribute("id", "otherPlanBut")
+
+    otherPlanBut.textContent = "▼その他の行事予定を見る"
+
+    addButtonTd.appendChild(otherPlanBut)
+    addButtonSell.appendChild(addButtonTd)
+
+    otherPlanBut.addEventListener("click", DisplayScheTableDialog)
+
+    addedScheTable.appendChild(addButtonSell)
+
+
+}
 
 otherAnnBut.addEventListener("click", DisplayAnnTableDialog)
-otherPlanBut.addEventListener("click", DisplayScheTableDialog)
+
 
 // お知らせの詳細ダイアログ表示
 
@@ -80,21 +131,21 @@ let newsDialog = document.getElementById("detailDialog")
 
 newsDialog.addEventListener('click', (event) => {
     if (event.target === newsDialog) {
-        CloseDialog();
+        CloseDialog(event.target);
     }
 });
 
 
 // ダイアログを非表示にする
-function CloseDialog() {
-    newsDialog.style.display = "none"
-    newsDialog.close()
+function CloseDialog(target) {
+    target.style.display = "none"
+    target.close()
 }
 
-// ダイアログを表示する
-function DisplayDialog() {
-    newsDialog.style.display = "flex"
-    newsDialog.showModal()
+// ダイアログ表示
+function OpenDialog(target) {
+    target.style.display = "flex"
+    target.showModal()
 }
 
 
@@ -106,11 +157,45 @@ let announces = [
         place: "体育館",
         detail: "在校生の皆さん、および保護者の皆様へお知らせいたします。「秋桜祭（文化祭）」の準備期間に伴い、来週の月曜日から時間割および下校時刻が一部変更となります。火曜日から木曜日までの期間は、特別授業時程（45分授業×6コマ）とし、放課後の準備時間を1時間確保します。これに伴い、最終下校時刻は通常より30分遅い17時30分となります。なお、準備期間中の部活動は原則として活動休止となりますが、出場する一部の部活動については、顧問の許可を得た上で延長活動を認めます。各クラスの文化祭実行委員は、割り当てられた準備場所の片付けと戸締まりを徹底してください。なお、全体の機材搬入と打ち合わせを行います。詳細なタイムスケジュールは、本日配布したプリントをご確認ください。",
         from: "生徒指導部・文化祭実行委員会"
+    },
+    {
+        title: "1",
+        date: "2",
+        place: "3",
+        detail: "4",
+        from: "5"
+    },
+    {
+        title: "11",
+        date: "12",
+        place: "13",
+        detail: "14",
+        from: "15"
     }
 ]
 
 let schedules = [
-
+    {
+        title: "21",
+        date: "22",
+        place: "23",
+        detail: "24",
+        from: "25"
+    },
+    {
+        title: "31",
+        date: "32",
+        place: "33",
+        detail: "34",
+        from: "35"
+    },
+    {
+        title: "41",
+        date: "42",
+        place: "43",
+        detail: "44",
+        from: "45"
+    }
 ]
 
 class CreateSell {
@@ -146,7 +231,7 @@ class CreateSell {
 
     addAnnTable() {
         // 追加されるテーブル
-        const addedTable = document.getElementById("announceBody")
+
 
         // CSSクラスをつける
         this.addSell.setAttribute("class", "announceTR")
@@ -158,12 +243,12 @@ class CreateSell {
 
         this.CreateSell()
 
-        addedTable.appendChild(this.addSell)
+        addedAnnTable.appendChild(this.addSell)
     }
 
     addScheTable() {
         // 追加されるテーブル
-        const addedTable = document.getElementById("scheduleBody")
+
 
         // CSSクラスをつける
         this.addSell.setAttribute("class", "scheduleTR")
@@ -175,11 +260,11 @@ class CreateSell {
 
         this.CreateSell()
 
-        addedTable.prepend(this.addSell)
+        addedScheTable.appendChild(this.addSell)
     }
 
     // ダイアログ用の表
-    CreateAnnDialogTable() {
+    CreateDialogTable() {
         // CSSクラスをつける
         this.addSell.setAttribute("class", "dialogTableTR")
         this.addTdDate.setAttribute("class", "dialogDate")
@@ -199,16 +284,23 @@ class CreateSell {
 window.addEventListener("load", DisplayAnnTable)
 window.addEventListener("load", DisplayScheduleTable)
 
+
+
 // テーブルにお知らせを表示する
 function DisplayAnnTable() {
     // 二個以下なら、その他ボタンを非表示
     if (announces.length <= 2) {
         if (announces.length == 0) {
-            otherAnnBut.textContent = "お知らせはありません"
+            const NotAnnounce = createElement("div")
+
+            NotAnnounce.setAttribute("class", "NotAnnounce")
+
+            NotAnnounce.textContent = "お知らせはありません"
 
             return
         }
         otherAnnBut.setAttribute("style", "display: none;")
+        return
     }
 
     let displayAnn;
@@ -219,6 +311,8 @@ function DisplayAnnTable() {
 
         displayAnn.addAnnTable()
     }
+    CreateAnnOtherButton()
+
 }
 
 // テーブルに行事予定を表示する
@@ -230,8 +324,6 @@ function DisplayScheduleTable() {
             return
         }
         otherPlanBut.setAttribute("style", "display: none;")
-
-        return
     }
 
     // 上から二つの行事予定を表示
@@ -240,13 +332,27 @@ function DisplayScheduleTable() {
 
         displaySchedule.addScheTable()
     }
+
+    CreateScheOtherButton()
+
+
 }
+const tableDialog = document.getElementById("tableDialog")
 
+tableDialog.addEventListener("click", (e) => {
+    if (e.target === tableDialog) {
+        CloseDialog(e.target)
+    }
+})
 
-// すべてのお知らせを表示するダイアログを表示
+let tableType = ""
+
+// すべてのお知らせをテーブル表示するダイアログを表示
 function DisplayAnnTableDialog() {
     const DialogTable = document.getElementById("dialogTable")
-    const DialogTableBody = document.getElementById("DialogTableBody")
+    const DialogTableBody = document.getElementById("dialogTableBody")
+
+    DialogTableBody.innerHTML = ""
 
     let diaAnnTable
 
@@ -255,76 +361,100 @@ function DisplayAnnTableDialog() {
             announces[i].title, announces[i].date, announces[i].place, announces[i].detail, announces[i].from
         )
 
-        let addSell = diaAnnTable.CreateAnnDialogTable()
+        let addSell = diaAnnTable.CreateDialogTable()
 
         DialogTableBody.appendChild(addSell)
     }
 
 
-    DialogTableBody.className = "dialogAnnounce"
-        DialogTable.appendChild(DialogTableBody)
+    // tableDialog.className = "Table"
+    DialogTable.appendChild(DialogTableBody)
+    tableDialog.append(DialogTable)
+
+    OpenDialog(tableDialog)
+
+
+    tableType = "Announce"
 }
 
-// すべての行事予定を表示するダイアログを表示
+// すべての行事予定をテーブル表示するダイアログを表示
 function DisplayScheTableDialog() {
     const DialogTable = document.getElementById("dialogTable")
-    const DialogTableBody = document.getElementById("DialogTableBody")
+    const DialogTableBody = document.getElementById("dialogTableBody")
+    DialogTableBody.innerHTML = ""
 
-    let diaAnnTable
+    let diaScheTable
 
     for (let i = 0; i < schedules.length; i++) {
-        diaAnnTable = new CreateSell(
+        diaScheTable = new CreateSell(
             schedules[i].title, schedules[i].date, schedules[i].place, schedules[i].detail, schedules[i].from
         )
 
-        let addSell = diaAnnTable.CreateAnnDialogTable()
+        let addSell = diaScheTable.CreateDialogTable()
 
         DialogTableBody.className = "dialogSchedules"
 
         DialogTableBody.appendChild(addSell)
     }
 
+    // tableDialog.className = "Table"
     DialogTable.appendChild(DialogTableBody)
+    tableDialog.append(DialogTable)
+
+    OpenDialog(tableDialog)
+
+    tableType = "Schedule"
 }
+
+
 
 // ダイアログのセルをクリックしてセル番号を読み込む
 let diaTable = document.getElementById("dialogTableBody")
 
 
 diaTable.addEventListener("click", (event) => {
-    let dialogSells = event.target.close(".dialogTableTR")
-    if(!dialogSells) return
+    let dialogSells = event.target.closest(".dialogTableTR")
+    if (!dialogSells) return
 
-    // const tableType = event.target.
+    const tableSells = Array.from(diaTable.querySelectorAll(".dialogTableTR"))
 
-    const sellNum = dialogSells.cellIndex
+    // const tableType = event.target.className
+    const sellNum = tableSells.indexOf(dialogSells)
+
+    OpenDialog(newsDialog)
+    CloseDialog(tableDialog)
+
+    CreateDetailDialog(sellNum)
+
 })
 
 
 
 
-function CreateDetailDialog(tableType,sellNum) {
+function CreateDetailDialog(sellNum) {
     const newsTitle = document.getElementById("dialogTitle")
     const newsDate = document.getElementById("dialogDate")
     const newsPlace = document.getElementById("dialogPlace")
     const newsDetail = document.getElementById("dialogDetail")
     const newsFrom = document.getElementById("dialogFrom")
 
-    if(tableType == ""){
-
+    if (tableType == "Announce") {
+        newsTitle.textContent = announces[sellNum].title
+        newsDate.textContent = "日時: " + announces[sellNum].date
+        newsPlace.textContent = "場所: " + announces[sellNum].place
+        newsDetail.textContent = "詳細: " + announces[sellNum].detail
+        newsFrom.textContent = "From: " + announces[sellNum].from
     }
-    else if(tableType = ""){
-
+    else if (tableType = "Schedule") {
+        newsTitle.textContent = schedules[sellNum].title
+        newsDate.textContent = "日時: " + schedules[sellNum].date
+        newsPlace.textContent = "場所: " + schedules[sellNum].place
+        newsDetail.textContent = "詳細: " + schedules[sellNum].detail
+        newsFrom.textContent = "From: " + schedules[sellNum].from
     }
-    else{
-
+    else {
+        return
     }
-
-    newsTitle.textContent = announces[sellNum].title
-    newsDate.textContent = "日時: " + announces[sellNum].date
-    newsPlace.textContent = "場所: " + announces[sellNum].place
-    newsDetail.textContent = "詳細: " + announces[sellNum].detail
-    newsFrom.textContent = "From: " + announces[sellNum].from
 }
 
 
