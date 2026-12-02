@@ -365,6 +365,16 @@ html,body{
     flex-direction: column;
 }
 
+.dialogImg{
+    width: auto;
+    height: auto;
+}
+
+#scheduleBody .scheduleTR:nth-child(2) {
+
+    background-color: #fbb; /* 背景色を変更する場合の色 */
+}
+
 
 
 

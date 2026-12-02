@@ -7,9 +7,9 @@ const home = document.getElementById("home")
 const map = document.getElementById("map")
 
 // 初期状態
-startScreen.style.display = "none" //flex
-header.style.display = "block" //block
-home.style.display = "flex" //flex
+startScreen.style.display = "flex" //flex
+header.style.display = "none" //block
+home.style.display = "none" //flex
 map.style.display = "none" //block
 
 // ページ切り替え関数
@@ -53,20 +53,28 @@ exStartButton.addEventListener("click", () => {
 })
 // スタート
 // セレクトボックスの値を取得
+
 const patternSelect = document.getElementById("patternSelect")
 
-const pattern = Number(patternSelect.value) - 1
+let pattern = ""
 
 const patterns = ["pattern1.css", "pattern2.css", "pattern3.css", "pattern4.css"]
 
 const CSSPattern = document.getElementById("CSSPattern")
 
+function ReadValue(){
+    pattern = Number(patternSelect.value) - 1
+}
+
+
+
 StartButton.addEventListener("click", () => {
     ToHome()
     startScreen.style.display = "none"
 
-    CSSPattern.setAttribute("href", patterns[pattern])
+    // CSSPattern.setAttribute("href", patterns[pattern])
 
+    ReadValue()
 })
 
 
@@ -122,7 +130,7 @@ function CreateScheOtherButton() {
 
 }
 
-otherAnnBut.addEventListener("click", DisplayAnnTableDialog)
+// otherAnnBut.addEventListener("click", DisplayAnnTableDialog)
 
 
 // お知らせの詳細ダイアログ表示
@@ -156,45 +164,41 @@ let announces = [
         date: "11/9/月",
         place: "体育館",
         detail: "在校生の皆さん、および保護者の皆様へお知らせいたします。「秋桜祭（文化祭）」の準備期間に伴い、来週の月曜日から時間割および下校時刻が一部変更となります。火曜日から木曜日までの期間は、特別授業時程（45分授業×6コマ）とし、放課後の準備時間を1時間確保します。これに伴い、最終下校時刻は通常より30分遅い17時30分となります。なお、準備期間中の部活動は原則として活動休止となりますが、出場する一部の部活動については、顧問の許可を得た上で延長活動を認めます。各クラスの文化祭実行委員は、割り当てられた準備場所の片付けと戸締まりを徹底してください。なお、全体の機材搬入と打ち合わせを行います。詳細なタイムスケジュールは、本日配布したプリントをご確認ください。",
-        from: "生徒指導部・文化祭実行委員会"
+        from: "生徒指導部・文化祭実行委員会",
+        img:"TheThird"
     },
     {
-        title: "1",
-        date: "2",
-        place: "3",
-        detail: "4",
-        from: "5"
+        title: "【重要】文化祭の開催に伴うスケジュール変更について",
+        date: "11/9/月",
+        place: "体育館",
+        detail: "在校生の皆さん、および保護者の皆様へお知らせいたします。「秋桜祭（文化祭）」の準備期間に伴い、来週の月曜日から時間割および下校時刻が一部変更となります。火曜日から木曜日までの期間は、特別授業時程（45分授業×6コマ）とし、放課後の準備時間を1時間確保します。これに伴い、最終下校時刻は通常より30分遅い17時30分となります。なお、準備期間中の部活動は原則として活動休止となりますが、出場する一部の部活動については、顧問の許可を得た上で延長活動を認めます。各クラスの文化祭実行委員は、割り当てられた準備場所の片付けと戸締まりを徹底してください。なお、全体の機材搬入と打ち合わせを行います。詳細なタイムスケジュールは、本日配布したプリントをご確認ください。",
+        from: "生徒指導部・文化祭実行委員会",
+        img:"NotTheThird"
     },
     {
-        title: "11",
-        date: "12",
-        place: "13",
-        detail: "14",
-        from: "15"
+        title: "【重要】文化祭の開催に伴うスケジュール変更について",
+        date: "11/9/月",
+        place: "体育館",
+        detail: "在校生の皆さん、および保護者の皆様へお知らせいたします。「秋桜祭（文化祭）」の準備期間に伴い、来週の月曜日から時間割および下校時刻が一部変更となります。火曜日から木曜日までの期間は、特別授業時程（45分授業×6コマ）とし、放課後の準備時間を1時間確保します。これに伴い、最終下校時刻は通常より30分遅い17時30分となります。なお、準備期間中の部活動は原則として活動休止となりますが、出場する一部の部活動については、顧問の許可を得た上で延長活動を認めます。各クラスの文化祭実行委員は、割り当てられた準備場所の片付けと戸締まりを徹底してください。なお、全体の機材搬入と打ち合わせを行います。詳細なタイムスケジュールは、本日配布したプリントをご確認ください。",
+        from: "生徒指導部・文化祭実行委員会",
+        img:"NothingTheThird"
     }
 ]
 
 let schedules = [
     {
-        title: "21",
-        date: "22",
-        place: "23",
-        detail: "24",
-        from: "25"
+        title: "修学旅行について",
+        date: "12/2/水",
+        place: "武道場",
+        detail: "修学旅行についての話があるので武道場に集合してください",
+        from: "先生"
     },
     {
-        title: "31",
-        date: "32",
-        place: "33",
-        detail: "34",
-        from: "35"
-    },
-    {
-        title: "41",
-        date: "42",
-        place: "43",
-        detail: "44",
-        from: "45"
+        title: "修学旅行について",
+        date: "12/2/水",
+        place: "武道場",
+        detail: "修学旅行についての話があるので武道場に集合してください",
+        from: "先生"
     }
 ]
 
@@ -300,6 +304,7 @@ function DisplayAnnTable() {
             return
         }
         otherAnnBut.setAttribute("style", "display: none;")
+
         return
     }
 
@@ -368,7 +373,7 @@ function DisplayAnnTableDialog() {
 
 
     // tableDialog.className = "Table"
-    DialogTable.appendChild(DialogTableBody)
+    // DialogTable.appendChild(DialogTableBody)
     tableDialog.append(DialogTable)
 
     OpenDialog(tableDialog)
@@ -398,7 +403,7 @@ function DisplayScheTableDialog() {
     }
 
     // tableDialog.className = "Table"
-    DialogTable.appendChild(DialogTableBody)
+    // DialogTable.appendChild(DialogTableBody)
     tableDialog.append(DialogTable)
 
     OpenDialog(tableDialog)
@@ -406,6 +411,46 @@ function DisplayScheTableDialog() {
     tableType = "Schedule"
 }
 
+// テーブルのセルをクリックしてセル番号を読み込む
+addedAnnTable.addEventListener("click", (event) => {
+    let dialogSells = event.target.closest(".announceTR")
+    if (!dialogSells) return
+
+    const tableSells = Array.from(addedAnnTable.querySelectorAll(".announceTR"))
+
+    // const tableType = event.target.className
+    const sellNum = tableSells.indexOf(dialogSells)
+    console.log(sellNum)
+
+    tableType = "Announce"
+
+    OpenDialog(newsDialog)
+    CloseDialog(tableDialog)
+
+    CreateDetailDialog(sellNum)
+    
+
+})
+
+addedScheTable.addEventListener("click", (event)=>{
+    let dialogSells = event.target.closest(".scheduleTR")
+    if (!dialogSells) return
+
+    const tableSells = Array.from(addedScheTable.querySelectorAll(".scheduleTR"))
+
+    // const tableType = event.target.className
+    const sellNum = tableSells.indexOf(dialogSells)
+    console.log(sellNum)
+
+    tableType = "Schedule"
+
+    OpenDialog(newsDialog)
+    CloseDialog(tableDialog)
+
+    CreateDetailDialog(sellNum)
+    
+
+})
 
 
 // ダイアログのセルをクリックしてセル番号を読み込む
@@ -428,33 +473,62 @@ diaTable.addEventListener("click", (event) => {
 
 })
 
+// const scheduleBody = document.getElementById("scheduleBody")
+
+// let bodies = scheduleBody.closest(".scheduleTR")
+
+// const tableSells = Array.from(scheduleBody.querySelectorAll(".scheduleTR"))
+
+// tableSells[1].setAttribute("class", "schedule2")
+
+
+
+
+
+
 
 
 
 function CreateDetailDialog(sellNum) {
-    const newsTitle = document.getElementById("dialogTitle")
-    const newsDate = document.getElementById("dialogDate")
-    const newsPlace = document.getElementById("dialogPlace")
-    const newsDetail = document.getElementById("dialogDetail")
-    const newsFrom = document.getElementById("dialogFrom")
 
-    if (tableType == "Announce") {
-        newsTitle.textContent = announces[sellNum].title
-        newsDate.textContent = "日時: " + announces[sellNum].date
-        newsPlace.textContent = "場所: " + announces[sellNum].place
-        newsDetail.textContent = "詳細: " + announces[sellNum].detail
-        newsFrom.textContent = "From: " + announces[sellNum].from
-    }
-    else if (tableType = "Schedule") {
-        newsTitle.textContent = schedules[sellNum].title
-        newsDate.textContent = "日時: " + schedules[sellNum].date
-        newsPlace.textContent = "場所: " + schedules[sellNum].place
-        newsDetail.textContent = "詳細: " + schedules[sellNum].detail
-        newsFrom.textContent = "From: " + schedules[sellNum].from
-    }
-    else {
-        return
-    }
+    newsDialog.innerHTML = ""
+
+    const newsImg = document.createElement("img")
+
+    console.log(pattern)
+
+    newsImg.setAttribute("src", announces[pattern].img + ".png")
+    newsImg.setAttribute("class", "dialogImg")
+
+    newsDialog.appendChild(newsImg)
+
+
+
+    // ここから下は別で使用
+
+    // const newsTitle = document.getElementById("dialogTitle")
+    // const newsDate = document.getElementById("dialogDate")
+    // const newsPlace = document.getElementById("dialogPlace")
+    // const newsDetail = document.getElementById("dialogDetail")
+    // const newsFrom = document.getElementById("dialogFrom")
+
+    // if (tableType == "Announce") {
+    //     newsTitle.textContent = announces[sellNum].title
+    //     newsDate.textContent = "日時: " + announces[sellNum].date
+    //     newsPlace.textContent = "場所: " + announces[sellNum].place
+    //     newsDetail.textContent = "詳細: " + announces[sellNum].detail
+    //     newsFrom.textContent = "From: " + announces[sellNum].from
+    // }
+    // else if (tableType = "Schedule") {
+    //     newsTitle.textContent = schedules[sellNum].title
+    //     newsDate.textContent = "日時: " + schedules[sellNum].date
+    //     newsPlace.textContent = "場所: " + schedules[sellNum].place
+    //     newsDetail.textContent = "詳細: " + schedules[sellNum].detail
+    //     newsFrom.textContent = "From: " + schedules[sellNum].from
+    // }
+    // else {
+    //     return
+    // }
 }
 
 
