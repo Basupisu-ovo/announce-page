@@ -75,6 +75,7 @@ StartButton.addEventListener("click", () => {
     // CSSPattern.setAttribute("href", patterns[pattern])
 
     ReadValue()
+    applyPatternToSchedule()
 })
 
 
@@ -529,6 +530,19 @@ function CreateDetailDialog(sellNum) {
     // else {
     //     return
     // }
+}
+
+function applyPatternToSchedule() {
+    const scheduleRows = addedScheTable.querySelectorAll(".scheduleTR");
+    
+    // 2行目（インデックス1）が存在するか確認
+    if (scheduleRows.length >= 2) {
+        // 既存のパターン用クラスをいったん削除
+        scheduleRows[1].classList.remove("schedule-pattern-0", "schedule-pattern-1", "schedule-pattern-2");
+        
+        // 現在の pattern の値（0, 1, 2...）に合わせてクラスを付与
+        scheduleRows[1].classList.add(`schedule-pattern-${pattern}`);
+    }
 }
 
 

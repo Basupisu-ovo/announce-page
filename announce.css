@@ -372,9 +372,23 @@ html,body{
 
 #scheduleBody .scheduleTR:nth-child(2) {
 
-    background-color: #fbb; /* 背景色を変更する場合の色 */
+    color: #fbb; /* 背景色を変更する場合の色 */
 }
 
+.schedule-pattern-0 .scheduleDetail,
+.schedule-pattern-0 .scheduleDate {
+    background-color: #fbb; /* パターン1のときの2行目の背景色（例: 薄い赤） */
+}
+
+.schedule-pattern-1 .scheduleDetail,
+.schedule-pattern-1 .scheduleDate {
+    background-color: #bbf; /* パターン2のときの2行目の背景色（例: 薄い青） */
+}
+
+.schedule-pattern-2 .scheduleDetail,
+.schedule-pattern-2 .scheduleDate {
+    background-color: #bfb; /* パターン3のときの2行目の背景色（例: 薄い緑） */
+}
 
 
 
